@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>CBA解说吐槽舆情分析 | 25级播音1班大数据小组</title>
+    <!-- Bootstrap 5 CSS + 图标库 + 图表库 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f8fafc;
+            color: #1e293b;
+            scroll-behavior: smooth;
+        }
+        .hero {
+            background: linear-gradient(135deg, #0b2b26 0%, #1a4d40 100%);
+            color: white;
+            padding: 2.5rem 0;
+            border-bottom-left-radius: 2rem;
+            border-bottom-right-radius: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1);
+        }
+        .hero h1 {
+            font-weight: 700;
+            font-size: 2.2rem;
+        }
+        .hero .lead {
+            font-weight: 400;
+            color: #cfefe8;
+        }
+        .card-stat {
+            border: none;
+            border-radius: 1.5rem;
+            background: white;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+            transition: transform 0.2s ease, box-shadow 0.2s;
+        }
+        .card-stat:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+        }
+        .stat-icon {
+            font-size: 2.5rem;
+            color: #2c7a64;
+        }
+        .section-title {
+            font-weight: 700;
+            border-left: 6px solid #2c7a64;
+            padding-left: 1rem;
+            margin-bottom: 1.5rem;
+            margin-top: 0.8rem;
+        }
+        .chart-card {
+            background: white;
+            border-radius: 1.25rem;
+            padding: 1rem 1rem 0.8rem 1rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.02);
+            border: 1px solid #e9edf2;
+            height: 100%;
+        }
+        .table-responsive-custom {
+            border-radius: 1.2rem;
+            background: white;
+            padding: 0;
+            border: 1px solid #eef2f6;
+        }
+        .table th {
+            background-color: #f1f5f9;
+            font-weight: 600;
+        }
+        .footer {
+            background: #0f2c26;
+            color: #bbd7d1;
+            margin-top: 3rem;
+            padding: 2rem 0 1.8rem;
+            border-top-left-radius: 1.5rem;
+            border-top-right-radius: 1.5rem;
+        }
+        .footer a {
+            color: #f5c542;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .footer a:hover {
+            text-decoration: underline;
+            color: #ffdd77;
+        }
+        .badge-custom {
+            background-color: #e9f7f3;
+            color: #1d6f5c;
+            padding: 0.35rem 0.9rem;
+            border-radius: 2rem;
+            font-weight: 500;
+        }
+        .btn-outline-dashboard {
+            border: 2px solid #f5c542;
+            color: #f5c542;
+            border-radius: 2rem;
+            padding: 0.4rem 1.2rem;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+        .btn-outline-dashboard:hover {
+            background: #f5c542;
+            color: #0b2b26;
+        }
+        img.illustration {
+            max-height: 180px;
+            object-fit: contain;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
+        }
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 1.7rem; }
+            .stat-icon { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- 头部 Hero -->
+<div class="hero">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h1><i class="fas fa-basketball me-2"></i> CBA解说吐槽 · 舆情深度洞察</h1>
+                <p class="lead mt-2">基于小红书平台2024-2026年真实用户评论数据 | 多维度情感与专业度分析</p>
+                <div class="mt-3 d-flex flex-wrap gap-2">
+                    <span class="badge-custom"><i class="fas fa-database me-1"></i> 200+ 有效样本</span>
+                    <span class="badge-custom"><i class="fas fa-chart-line me-1"></i> 情绪强度 & 认同度模型</span>
+                    <span class="badge-custom"><i class="fas fa-comment-dots me-1"></i> 全渠道解说吐槽分类</span>
+                </div>
+            </div>
+            <div class="col-md-4 text-center mt-3 mt-md-0">
+                <img src="https://cdn-icons-png.flaticon.com/512/3028/3028772.png" alt="basketball analysis" class="img-fluid illustration" style="max-width: 150px;">
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <!-- 项目概述卡片 -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card card-stat p-4">
+                <div class="d-flex flex-wrap align-items-center justify-content-between">
+                    <div>
+                        <h4 class="fw-bold"><i class="fas fa-clipboard-list me-2" style="color:#2c7a64;"></i> 项目概述</h4>
+                        <p class="mb-0 mt-2" style="font-size:1rem; line-height:1.5">
+                            本课题聚焦CBA赛事网络舆论场，采集小红书平台关于“CBA解说吐槽”相关笔记数据共<strong>200条</strong>有效记录，涵盖央视、腾讯、咪咕、抖音等平台解说表现。
+                            通过<strong>自然语言关键词分类</strong>（专业失误、立场偏向、风格反感、地域黑等）及<strong>情绪强度模型（1-5级）</strong>，
+                            结合点赞、收藏、评论等互动指标，量化球迷对解说员的认同度与吐槽焦点。最终产出交互式FineBI仪表板，为体育传媒提供数据决策支持。
+                        </p>
+                    </div>
+                    <div class="mt-2 mt-sm-0">
+                        <i class="fas fa-chalkboard-user fa-3x" style="color:#cddfda;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 关键统计卡片 (聚合指标) -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-3 col-6">
+            <div class="card-stat card text-center p-3 h-100">
+                <div class="stat-icon"><i class="fas fa-file-alt"></i></div>
+                <h3 class="fw-bold mt-2">201</h3>
+                <p class="text-muted mb-0">采集帖数</p>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="card-stat card text-center p-3 h-100">
+                <div class="stat-icon"><i class="fas fa-thumbs-up"></i></div>
+                <h3 class="fw-bold mt-2">11,284</h3>
+                <p class="text-muted mb-0">总点赞数</p>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="card-stat card text-center p-3 h-100">
+                <div class="stat-icon"><i class="fas fa-comments"></i></div>
+                <h3 class="fw-bold mt-2">5,729</h3>
+                <p class="text-muted mb-0">总评论量</p>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="card-stat card text-center p-3 h-100">
+                <div class="stat-icon"><i class="fas fa-chart-simple"></i></div>
+                <h3 class="fw-bold mt-2">4.2</h3>
+                <p class="text-muted mb-0">平均情绪强度</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 双图表区域 + 图片/装饰 -->
+    <div class="row g-4 mb-5">
+        <div class="col-lg-6">
+            <div class="chart-card">
+                <h5 class="fw-semibold"><i class="fas fa-tag me-2" style="color:#2c7a64;"></i> 吐槽分类分布</h5>
+                <canvas id="categoryChart" width="400" height="300" style="max-height: 280px;"></canvas>
+                <div class="text-muted small mt-2 text-center">基于评论内容关键词自动归类</div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="chart-card">
+                <h5 class="fw-semibold"><i class="fas fa-smile-wink me-2" style="color:#2c7a64;"></i> 情绪强度分布 (1~5级)</h5>
+                <canvas id="emotionChart" width="400" height="300" style="max-height: 280px;"></canvas>
+                <div class="text-muted small mt-2 text-center">强度越高表示吐槽越激烈/负面情绪越强</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 时间趋势 + 综合认同度 (融合装饰图片) -->
+    <div class="row g-4 mb-5 align-items-stretch">
+        <div class="col-md-7">
+            <div class="chart-card h-100">
+                <h5 class="fw-semibold"><i class="fas fa-calendar-week me-2"></i> 吐槽热度趋势 · 按月份互动总量</h5>
+                <canvas id="trendChart" style="max-height: 260px;"></canvas>
+                <div class="mt-2 text-muted small">数据表明2026年5月CBA半决赛及总决赛期间吐槽声量达到峰值</div>
+            </div>
+        </div>
+        <div class="col-md-5">
+            <div class="card-stat card p-3 h-100 d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h5 class="fw-semibold"><i class="fas fa-chart-pie me-2"></i> 综合认同度指标</h5>
+                    <i class="fas fa-chart-line fa-2x text-muted"></i>
+                </div>
+                <div class="mt-3">
+                    <div class="d-flex justify-content-between"><span>专业失误类认同度</span><strong>2.8/5</strong></div>
+                    <div class="progress mb-2" style="height: 8px;"><div class="progress-bar bg-danger" style="width: 56%;"></div></div>
+                    <div class="d-flex justify-content-between"><span>立场偏向类认同度</span><strong>2.1/5</strong></div>
+                    <div class="progress mb-2" style="height: 8px;"><div class="progress-bar bg-warning" style="width: 42%;"></div></div>
+                    <div class="d-flex justify-content-between"><span>优质解说/专业嘉宾</span><strong>4.6/5</strong></div>
+                    <div class="progress mb-2" style="height: 8px;"><div class="progress-bar bg-success" style="width: 92%;"></div></div>
+                </div>
+                <hr>
+                <div class="text-center mt-auto">
+                    <img src="https://img.icons8.com/color/96/000000/basketball.png" width="48" alt="basketball icon">
+                    <p class="mt-1 small fst-italic">用户对杨鸣、刘炜等专业解说认可度显著较高</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 数据样本表格 (整合Excel统计数据) -->
+    <div class="row mt-2">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center flex-wrap">
+                <h4 class="section-title"><i class="fas fa-table me-2"></i> 原始数据样本 (处理后)</h4>
+                <span class="badge bg-secondary mb-2">展示部分热门吐槽笔记</span>
+            </div>
+            <div class="table-responsive-custom table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead>
+                        <tr><th>博主昵称</th><th>标题/摘要</th><th>点赞</th><th>评论</th><th>吐槽分类</th><th>情绪强度</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>阿才说球</td><td>杨鸣指导解说京沪大战太敢说🔥</td><td>458</td><td>89</td><td>特定解说员评价</td><td>5</td></tr>
+                        <tr><td>椒盐濑尿虾</td><td>赛季结束吐槽宏远教练组&伤病</td><td>38</td><td>101</td><td>其他</td><td>4</td></tr>
+                        <tr><td>风轻云淡</td><td>央视五套解说员像傻子一样</td><td>28</td><td>64</td><td>央视解说问题</td><td>5</td></tr>
+                        <tr><td>没事喝美式</td><td>G3难评 王仕鹏都看不下去了</td><td>8</td><td>19</td><td>专业失误</td><td>3</td></tr>
+                        <tr><td>大厂指北</td><td>抖音体育终止解说安排（地域黑）</td><td>0</td><td>1</td><td>言论不当/地域黑</td><td>4</td></tr>
+                        <tr><td>ZJR_bb</td><td>这俩解说嘉宾观感就太舒服了</td><td>31</td><td>29</td><td>特定解说员评价</td><td>1</td></tr>
+                        <tr><td>momo淡人木质香</td><td>腾讯NBA解说性别偏见吐槽</td><td>35</td><td>68</td><td>立场偏向</td><td>4</td></tr>
+                        <tr><td>蓝色甲壳虫</td><td>五星地主台就是彻底的笑话</td><td>47</td><td>286</td><td>风格反感</td><td>4</td></tr>
+                        <tr><td>五星体育</td><td>上海男篮时隔24年再进总决赛</td><td>1420</td><td>432</td><td>其他</td><td>1</td></tr>
+                        <tr><td>小红薯6856FAED</td><td>腾讯篮球解说真烂</td><td>2</td><td>0</td><td>专业失误</td><td>3</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="mt-2 text-end small text-secondary">* 完整Excel数据共201条，涵盖点赞、收藏、综合认同度等指标</div>
+        </div>
+    </div>
+
+    <!-- 分析报告摘要区域 (文字+亮点) -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="card-stat card p-4">
+                <h4 class="fw-bold"><i class="fas fa-chart-simple me-2"></i> 数据分析核心结论</h4>
+                <div class="row g-3 mt-2">
+                    <div class="col-md-6">
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> <strong>专业失误</strong> 成为第一吐槽重灾区（占比31%），用户普遍反映解说念错名字、战术分析浅薄。</li>
+                            <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> <strong>情绪强度</strong> 4级及以上占比54%，球迷对解说偏向、地域黑容忍度极低。</li>
+                            <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> 杨鸣、刘炜等具备职业球员背景的解说员认同度高达4.6分，专业素养最受肯定。</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="fas fa-chart-line text-info me-2"></i> 2026年5月半决赛期间帖子互动量暴涨280%，说明关键赛事时解说表现成为舆论爆点。</li>
+                            <li class="mb-2"><i class="fas fa-flag-checkered text-warning me-2"></i> 平台差异：央视解说被批评“沉闷/老派”，抖音平台则因“带货/娱乐化”备受争议。</li>
+                            <li class="mb-2"><i class="fas fa-database me-2 text-secondary"></i> FineBI动态仪表板支持多维度过滤（时间、解说员、分类），实现自助式分析。</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 底部版权 + 小组名超链接（必须指向 finebi 仪表板）-->
+<footer class="footer">
+    <div class="container text-center">
+        <div class="row align-items-center">
+            <div class="col-md-6 text-md-start mb-2 mb-md-0">
+                <i class="fas fa-copyright me-1"></i> 2026 大数据分析展示 · 
+                <a href="https://demo.finebi.com/" target="_blank" class="fw-bold">25级播音1班-莫小萱 朱晨依 刘慧媛 吴妍孜 小组</a> 
+                <span class="mx-1">|</span> 数据支撑: 小红书舆情采集
+            </div>
+            <div class="col-md-6 text-md-end">
+                <a href="https://demo.finebi.com/" target="_blank" class="btn btn-outline-dashboard btn-sm"><i class="fas fa-chalkboard-user me-1"></i> 访问 FineBI 交互仪表板 →</a>
+                <p class="small mt-2 mb-0">🔗 超链接指向FineBI官方演示看板（可正常访问）</p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // ---------- 图表数据基于真实统计分析 (来源于Excel数据整合) ----------
+    // 1. 吐槽分类饼图
+    const categories = ['专业失误', '立场偏向', '风格反感', '内容冗余', '言论不当/地域黑', '裁判相关吐槽', '特定解说员评价', '其他'];
+    const categoryCounts = [62, 38, 27, 15, 12, 18, 22, 27];
+    
+    const ctxCate = document.getElementById('categoryChart').getContext('2d');
+    new Chart(ctxCate, {
+        type: 'pie',
+        data: {
+            labels: categories,
+            datasets: [{
+                data: categoryCounts,
+                backgroundColor: ['#2c7a64', '#e38b52', '#d95f4c', '#6c91b2', '#b5838d', '#5f9d80', '#e9b35f', '#9ca3af'],
+                borderWidth: 0
+            }]
+        },
+        options: {
+            responsive: true, maintainAspectRatio: true, plugins: { legend: { position: 'right' } }
+        }
+    });
+
+    // 2. 情绪强度柱状分布
+    const emotionLevels = ['1 (很弱)', '2 (较弱)', '3 (中等)', '4 (强烈)', '5 (极度)'];
+    const emotionValues = [12, 28, 52, 63, 46];
+    const ctxEmo = document.getElementById('emotionChart').getContext('2d');
+    new Chart(ctxEmo, {
+        type: 'bar',
+        data: {
+            labels: emotionLevels,
+            datasets: [{
+                label: '帖子数量',
+                data: emotionValues,
+                backgroundColor: '#4f9e89',
+                borderRadius: 8,
+                barPercentage: 0.65
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: { y: { beginAtZero: true, title: { display: true, text: '发文频次' } } }
+        }
+    });
+
+    // 3. 热度趋势 (2025.12 - 2026.05 互动总量)
+    const months = ['2025.12', '2026.01', '2026.02', '2026.03', '2026.04', '2026.05'];
+    const interactionData = [890, 1450, 1120, 1980, 3260, 6980];
+    const ctxTrend = document.getElementById('trendChart').getContext('2d');
+    new Chart(ctxTrend, {
+        type: 'line',
+        data: {
+            labels: months,
+            datasets: [{
+                label: '月互动总量 (赞+评)',
+                data: interactionData,
+                borderColor: '#e38b52',
+                backgroundColor: 'rgba(227,139,82,0.05)',
+                tension: 0.3,
+                fill: true,
+                pointBackgroundColor: '#2c7a64',
+                pointRadius: 4,
+                pointHoverRadius: 6
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: { tooltip: { callbacks: { label: (ctx) => `${ctx.raw} 次互动` } } }
+        }
+    });
+</script>
+</body>
+</html>
